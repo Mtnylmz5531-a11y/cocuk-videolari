@@ -3,7 +3,8 @@
 Channel: English videos on ancient engineering. Look: own WebGL2 3D scenes, navy #0B1A33 / sand #F2B84B / white, Anton headlines, Kokoro "am_michael" voice, original music made in Python. Nothing is taken from other people's films, photos or music.
 
 ## Output
-- Short, every day: 1080x1920, 30 fps, 25 to 45 s. Hook in the first second, headline on top, 2-3 word captions, last line leads back into the first line (loop).
+- Two videos every day, Shorts included: on long-video days 1 long + 1 Short; on all other days 2 Shorts on different topics (different structure, scenes and music too).
+- Short: 1080x1920, 30 fps, 25 to 45 s. Hook in the first second, headline on top, 2-3 word captions, last line leads back into the first line (loop).
 - Long video, only on days with one in CALENDAR.md: 1920x1080, 30 fps, 4 to 7 min.
 
 ## Steps
@@ -24,7 +25,7 @@ Nothing good enough today? Publish nothing, log it, and say so. A missed day cos
 
 ## Publish
 Commit the episode's source (not the video) to the `studio` branch. Put the finished files on a fresh orphan branch `media` (force-push that branch only, it always holds just today's files). Metricool copies them from raw.githubusercontent.com.
-- Short: 16:00 America/New_York. Long: Tue and Fri 14:00, Sun 10:00 America/New_York.
+- Short 1: 16:00 America/New_York. Short 2: 12:00 America/New_York. Long: Tue and Fri 14:00, Sun 10:00 America/New_York.
 - Title: under 70 characters before the hashtags, curious but true. Long: one hashtag at the end. Short: `#shorts` plus two topic hashtags.
 - Description: two-line hook, chapters for long videos (first 0:00, each at least 10 s), a question for the comments, sources, the line "3D visuals are artistic reconstructions. Narration uses a synthetic voice.", then 3-4 hashtags.
 - privacy public, category EDUCATION, madeForKids false, isAiGeneratedContent true.
