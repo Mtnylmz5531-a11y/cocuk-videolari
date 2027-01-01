@@ -1,0 +1,13 @@
+import {open} from './lib.mjs';import fs from 'fs';const{b,p}=await open();
+const d=await p.evaluate(()=>{const env={...CUT,wz:3,md:12,wk:.05,wS:[.02,.17,.27],wD:[.004,.03,.09],sun:norm([-.55,.5,.6]),sunC:[4.2,3.1,1.7],skyT:[.05,.16,.38],skyH:[.75,.52,.33],ex:.9,amb:.5,amp:.3,cl:.5};
+put('bed',TRS([0,-15,-40],[3,1,1.5]),C.sand,3);
+const at=(x,y,z,s,rz,rx,sd)=>put('rough',TRS([x,y,z],s,.28,rx,rz),[.72,.50,.26],1,{amp:.55,fr:.3,seed:sd,e:.25});
+at(3.6,-1.2,-6,[8,17,7],-.36,.05,3);at(10.6,-5.5,-7.5,[7,13,7],-.62,.1,7);at(-4.6,1.6,-8,[7.6,18,7],-.10,0,11);
+for(let i=0;i<9;i++)put('rough',TRS([-9+i*3.1,-14+rnd(i)*1.2,-1+rnd(i+4)*-3],[2+rnd(i),1.6,2],i,rnd(i),.3),[.55,.42,.26],1,{amp:.4,seed:i});
+for(let i=0;i<90;i++)pt([2+(rnd(i)-.5)*20,-13+rnd(i+30)*13,1-rnd(i+9)*3],.06+.12*rnd(i+3),[.7,.95,1],.35);
+ship([-14.5,0,-3],6.5,.35,1);
+view([-1.5,1.2,27],[-.8,-1.1,0],44,env,[0,-3,-5],26);draw(3);
+cx.drawImage(gc,0,0,W,H);cx.fillStyle=vg;cx.fillRect(0,0,W,H);
+cx.save();cx.font='300px Anton';cx.lineJoin='round';cx.strokeStyle='#0B1A33';cx.lineWidth=34;cx.shadowColor='rgba(0,0,0,.6)';cx.shadowBlur=40;cx.strokeText('FATAL',70,760);cx.strokeText('MIX',70,1035);cx.shadowBlur=0;cx.fillStyle='#fff';cx.fillText('FATAL',70,760);cx.fillStyle='#F2B84B';cx.fillText('MIX',70,1035);cx.restore();
+return out.toDataURL('image/png').split(',')[1]});
+fs.writeFileSync('thumb_full.png',Buffer.from(d,'base64'));await b.close();

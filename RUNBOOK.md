@@ -1,0 +1,34 @@
+# Before Steel: how one day is made
+
+Channel: English videos on ancient engineering. Look: own WebGL2 3D scenes, navy #0B1A33 / sand #F2B84B / white, Anton headlines, Kokoro "am_michael" voice, original music made in Python. Nothing is taken from other people's films, photos or music.
+
+## Output
+- Short, every day: 1080x1920, 30 fps, 25 to 45 s. Hook in the first second, headline on top, 2-3 word captions, last line leads back into the first line (loop).
+- Long video, only on days with one in CALENDAR.md: 1920x1080, 30 fps, 4 to 7 min.
+
+## Steps
+1. `bash lib/setup.sh` (voice model). Read CALENDAR.md, LOG.md. Never repeat a published topic.
+2. Research: at least two independent, reliable sources for every number, date and claim. Say "may" where experts disagree. Write the sources down.
+3. Script: short plain sentences. Each episode needs its own structure (mystery, race, experiment, myth check, a day on the site, "what if it failed"...). Do not reuse the "four suspects" form or any structure of the last five in LOG.md.
+4. `epNN_x/script.json` and `ph.txt` (Kokoro phonemes; A=eɪ I=aɪ W=aʊ O=oʊ Y=ɔɪ ʤ ʧ ɾ, stress ˈ ˌ before the stressed vowel; one token per word, same word count as the text). lib/lexicon.json has checked words; write the rest in the same style. Then `python3 lib/vo.py epNN_x 1.03`.
+5. Scenes: NEW geometry and camera for the topic. Examples: ep01_long/scenes.js (helpers, world building, shots), ep01_short/short.js (vertical timeline, captions, headline). Engine: lib/engine.js (wide), lib/engine_v.js (tall).
+6. `PAGE=ep/index.html node lib/still.mjs ep/st`, tile the stills, LOOK at them: subject visible, text readable and not overlapping, nothing floating or broken. Fix before rendering.
+7. Two render workers: `PAGE=.. node lib/render.mjs ep/sc 0 & PAGE=.. node lib/render.mjs ep/sc 1 & wait` (about 0.4 s a frame each). Sound: adapt ep01_short/audio.py or ep01_long/audio.py to ep/tl.json (new chord order and tempo). `bash lib/join.sh ep out.mp4` (long video: add 2300 as the third argument, file must stay under 95 MB).
+8. Long video: a 1280x720 JPG thumbnail, one object, two to three words, readable at 160 px wide.
+
+## Gate: do not publish if any is true
+- a claim has fewer than two sources, or stills were not looked at
+- decode errors, black gaps, loudness off -14 LUFS by more than 1, wrong size or length
+- the episode looks or reads like one of the last five
+Nothing good enough today? Publish nothing, log it, and say so. A missed day costs less than a bad video.
+
+## Publish
+Commit the episode's source (not the video) to the `studio` branch. Put the finished files on a fresh orphan branch `media` (force-push that branch only, it always holds just today's files). Metricool copies them from raw.githubusercontent.com.
+- Short: 16:00 America/New_York. Long: Tue and Fri 14:00, Sun 10:00 America/New_York.
+- Title: under 70 characters before the hashtags, curious but true. Long: one hashtag at the end. Short: `#shorts` plus two topic hashtags.
+- Description: two-line hook, chapters for long videos (first 0:00, each at least 10 s), a question for the comments, sources, the line "3D visuals are artistic reconstructions. Narration uses a synthetic voice.", then 3-4 hashtags.
+- privacy public, category EDUCATION, madeForKids false, isAiGeneratedContent true.
+Then add a row to LOG.md and push.
+
+## Every Sunday
+Read the last 7 days of YouTube numbers in Metricool. Write in LOG.md what worked (topic, hook, length, hour), and move calendar topics or hours accordingly.
