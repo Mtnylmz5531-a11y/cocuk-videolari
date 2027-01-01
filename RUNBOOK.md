@@ -2,6 +2,11 @@
 
 Channel: English videos on ancient engineering. Look: own WebGL2 3D scenes, navy #0B1A33 / sand #F2B84B / white, Anton headlines, Kokoro "am_michael" voice, original music made in Python. Nothing is taken from other people's films, photos or music.
 
+## Fixed in every video (Metin's request, 1 Jan 2027)
+- Same voice: Kokoro am_michael, same voice processing as ep01 (audio.py).
+- Same picture quality and look as ep01: 3D engine, lighting, water, materials, colours, Anton headlines, caption style, full resolution. Put ep01 stills next to the new ones and compare; weaker than ep01 = fix it.
+- Different every time: topic, script, scenes, opening. Never post the same video, a re-cut of an old one, or the same topic again. Check LOG.md and the channel's Metricool posts before starting. Do not reuse ep01 shots except as general helpers (sea, ship, figure). A companion Short tells one fact with its own opening and framing, not a cut of the long video.
+
 ## Output
 - Two videos every day, Shorts included: on long-video days 1 long + 1 Short; on all other days 2 Shorts on different topics (different structure, scenes and music too).
 - Short: 1080x1920, 30 fps, 25 to 45 s. Hook in the first second, headline on top, 2-3 word captions, last line leads back into the first line (loop).
