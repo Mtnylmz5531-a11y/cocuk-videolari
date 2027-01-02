@@ -11,13 +11,13 @@ add_('clF',join(CLS.map(([x,y,r],i)=>surf(26,7,(u,v)=>{const a=u*T2,k=r*(1+.22*M
 const GREY=[.44,.42,.39],LIME=[.93,.91,.84];
 function block(p,{open=0,rot=0,lime=1,seal=0,glow=0,c=C.con}={}){for(const s of[-1,1]){const a=-s*rot,pv=[0,-BH/2,0],q=[p[0]+s*open/2+pv[1]*0+Math.sin(a)*pv[1]*1,p[1]+(1-Math.cos(a))*pv[1],p[2]];const M=TRS(q,[1,1,1],0,0,a);put('half'+s,M,lime?c:GREY,13,{seed:0,amp:.05,fr:1.3});if(lime&&(open||rot||s>0))put(open||rot?'cl'+s:'clF',M,mix3(LIME,[1.25,1.1,.75],glow),7,{seed:2})}
  if(seal>0)for(let i=0;i<150;i++){const y=(i/149-.5)*(BH-.06),k=eo(clamp(seal*1.9-.9*rnd(i+3)));if(k>0)for(const z of[.5,.47])put('rlow',TRS([p[0]+J(y)+(rnd(i+9)-.5)*open*.7,p[1]+y,p[2]+BD*z-.05],[(open*1.15+.02)*k,.075*k+.01,.14],rnd(i)*.8,rnd(i+4),rnd(i+7)*3),[.97,.97,.95],7,{seed:i})}}
-const LAB={...DARK,sunC:[2.5,2.1,1.6],skyT:[.03,.055,.11],skyH:[.035,.07,.13],amb:2.2,sun:norm([.4,.7,.6])};
+const LAB={...DARK,sunC:[2.5,2.1,1.6],skyT:[.03,.055,.11],skyH:[.035,.07,.13],amb:2.2,vol:.22,sun:norm([.4,.7,.6])};
 function drops(x,z,y0,y1,t,n,sp,w=.05){for(let i=0;i<n;i++){const a=(t*sp+rnd(i+x*7))%1;pt([x+(rnd(i+3)-.5)*w,lerp(y0,y1,a*a*.7+a*.3),z+(rnd(i+9)-.5)*w],.045,[.62,.88,1],.75)}}
 // the test bench: pool on top, slot below, glass tray
 function rig(x,t,o){const y=3.6;block([x,y,0],o);
  for(const s of[-1,1]){put('box',TRS([x+s*1.15,.75,0],[.5,1.7,2]),C.wood,2,{seed:s+x});put('box',TRS([x+s*1.45,5.75,0],[.14,.5,2.2]),C.wood,2);put('box',TRS([x,5.75,s*1.06],[2.9,.5,.14]),C.wood,2,{seed:s})}
  if(o.w>0){put('box',TRS([x,5.6+.22*o.w,0],[2.76,.1,2]),[.10,.42,.52],12);}
- put('cyl',TRS([x,8.1,-.2],[.34,2.6,.34]),[.50,.30,.14],12);put('cyl',TRS([x,6.85,-.2],[.46,.22,.46]),[.50,.30,.14],12);
+ put('cyl',TRS([x,8.1,-.2],[.34,2.6,.34]),[.80,.47,.25],14);put('cyl',TRS([x,6.85,-.2],[.46,.22,.46]),[.80,.47,.25],14);
  if(o.pour){put('cyl',TRS([x,6.3,-.2],[.14,1,.14]),[.25,.62,.74],12);drops(x,-.2,6.8,5.8,t,16,2.2,.2)}
  put('box',TRS([x,.12,0],[2.1,.12,1.6]),[.12,.2,.25],12);if(o.tray)put('box',TRS([x,.2+.35*o.tray,0],[1.72,.7*o.tray,1.9]),[.07,.34,.44],12);
  if(o.leak>0){const lx=x+J(-BH/2);for(let k=0;k<3;k++)put('cyl',TRS([lx,.95,-.5+k*.55+.3],[.09*o.leak,1.5,.09*o.leak]),[.3,.68,.8],12);for(let k=0;k<3;k++)drops(lx,-.2+k*.55,1.7,.3,t+k*.3,14,1.8,.16)
@@ -44,17 +44,17 @@ function wall(t){put('bed',TRS([0,-.6,0],[1,1,1]),[.42,.42,.22],3);put('rough',T
  for(let r=0;r<9;r++)for(let i=0;i<15;i++){const q=rnd(r*17+i),x=(i-7)*1.22+(r%2)*.6+(q-.5)*.2,y=.35+r*.72;if(y>4.6+1.6*Math.sin(x*.5+2)||Math.hypot(x-.6,(y-3.4)*1.1)<1.9+.4*q)continue;put('rlow',TRS([x,y,-.28],[1.12+.12*q,.62+.08*rnd(r+i*9),.7],(q-.5)*.12,0,(q-.5)*.14),mix3([.60,.52,.40],[.46,.40,.33],rnd(i*5+r)),4,{amp:.14,fr:1.6,seed:i+r*15})}
  for(let i=0;i<70;i++){const a=rnd(i)*6.28,r=Math.sqrt(rnd(i+40))*2,k=.07+.16*rnd(i+80)**2;put('sph',TRS([.6+Math.cos(a)*r,3.4+Math.sin(a)*r*.9,-.33],[k*2,k*1.7,.5]),LIME,7,{amp:.03,fr:4,seed:i})}
  for(let i=0;i<26;i++)put('rough',TRS([(rnd(i)-.5)*19,-.1,1+rnd(i+8)*4],[.9+rnd(i+2),.6,.8],i),[.5,.44,.35],4,{amp:.2,seed:i});
- for(let i=0;i<7;i++){const x=-40+i*14;put('cyl',TRS([x,3,-34-rnd(i)*12],[.7,6,.7]),C.wood,2);put('sph',TRS([x,10,-34-rnd(i)*12],[3,13,3]),[.10,.17,.08],7,{amp:.5,fr:.8,seed:i})}fig([-5.2,-.35,2.2],.9,{s:1.15,arm:.9})}
+ for(let i=0;i<7;i++){const x=-40+i*14;put('cyl',TRS([x,3,-34-rnd(i)*12],[.7,6,.7]),C.wood,2);put('sph',TRS([x,10,-34-rnd(i)*12],[3,13,3]),[.10,.17,.08],7,{amp:.5,fr:.8,seed:i})}fig([-3.9,-.35,1.5],2.5,{s:1.3,lean:.12,hands:[[-3.3,1.55,.3],[-3.75,1.2,.35]]})}
 // open-air mixing pit, steam
 function pit(t,hot){put('bed',TRS([0,-.6,0],[1,1,1]),[.55,.46,.32],3);for(let i=0;i<22;i++){const a=i/22*T2;put('rlow',TRS([Math.cos(a)*4.1,.25,Math.sin(a)*3.1],[1.15,.8,.7],-a+Math.PI/2),[.55,.48,.38],4,{amp:.12,fr:1.5,seed:i})}
  put('cyl',TRS([0,.2,0],[7.8,.5,5.9]),[.42,.38,.33],10);for(let i=0;i<46;i++){const a=rnd(i)*6.28+t*.25,r=Math.sqrt(rnd(i+9))*3.3,f=Math.max(0,1.2-t*1.3-rnd(i+2)*.6+rnd(i+5))*3;put('sph',TRS([Math.cos(a)*r,.5+f*(i%3?0:1),Math.sin(a)*r*.75],[.42+.35*rnd(i+4),.34,.42],i),LIME,7,{amp:.1,fr:3,seed:i})}
- for(let i=0;i<5;i++){const a=-.5+i*1.05,x=Math.cos(a)*5,z=Math.sin(a)*-3.7-.2,ry=Math.atan2(-x,-z),s=Math.sin(t*3+i*1.7);fig([x,0,z],ry,{s:1.25,arm:1.1+.2*s,c:[C.tunic,C.red,[.35,.38,.42]][i%3]});const h=[x*.86,1.55,z*.86],e=[x*.35+s*.5,.5,z*.35];const d=sub(h,e),L=Math.hypot(...d);put('cyl',TRS(mul(add(h,e),.5),[.09,L,.09],Math.atan2(d[0],d[2]),Math.acos(d[1]/L)),C.wood,2)}
+ for(let i=0;i<5;i++){const a=-.5+i*1.05,x=Math.cos(a)*5,z=Math.sin(a)*-3.7-.2,ry=Math.atan2(-x,-z),s=Math.sin(t*3+i*1.7);const e=[x*.34+s*.55,.45,z*.34+.3*Math.cos(t*3+i)],h=[x*.93,1.72+.06*s,z*.93],at=k=>mix3(e,h,k);seg('cyl',e,h,.085,C.wood,2);fig([x,0,z],ry,{s:1.3,lean:.22+.07*s,c:[C.tunic,C.red,[.35,.38,.42]][i%3],hands:[at(.93),at(.76)]})}
  put('cone',TRS([-7.5,1,-5],[5,2.4,4.5]),[.40,.33,.27],10,{amp:.3,fr:1.2});put('cone',TRS([7.6,1,-5],[4.4,2.2,4]),LIME,7,{amp:.3,fr:1.2});
  for(let i=0;i<9;i++)put('box',TRS([-22+i*5.5,2.4,-17],[1,5,1]),C.mar,9);put('box',TRS([0,5.2,-17],[47,.9,1.6]),C.mar,9);put('box',TRS([0,2.4,-20],[46,5,2]),C.tile,1);
  for(let i=0;i<170;i++){const a=(t*.28+rnd(i))%1;pt([(rnd(i+5)-.5)*6+a*1.6,.6+a*6.5,(rnd(i+7)-.5)*4],.8+a*2.6,[1,.99,.97],(.16+.34*hot)*Math.sin(a*3.14))}}
 // inside the crack
 add_('face',surf(90,70,(u,v)=>{const z=7-u*26,y=-5+v*13;return[(f2(y*.5+3,z*.5+9)-.5)*1.5+(f2(y*2,z*2+30)-.5)*.35,y,z]}));
-const GAPE={...DARK,sun:norm([.15,.75,.65]),sunC:[2.3,2.2,2],skyT:[.05,.12,.2],skyH:[.08,.2,.28],fog:.035,amb:2,ex:1.1};
+const GAPE={...DARK,sun:norm([.15,.75,.65]),sunC:[2.3,2.2,2],skyT:[.05,.12,.2],skyH:[.08,.2,.28],fog:.035,amb:2,ex:1.05,vol:.35,bloom:.9};
 function gap(t,w,g){for(const s of[-1,1])put('face',TRS([s*1.75,0,s>0?-1.1:0],[1,1,1]),[.46,.41,.35],13,{seed:s>0?4:0});put('box',TRS([0,0,-19.5],[9,16,.2]),[.25,.62,.75],5,{e:.8});
  const fx=(y,z)=>(f2(y*.5+3,z*.5+9)-.5)*1.5+(f2(y*2,z*2+30)-.5)*.35;
  for(let i=0;i<34;i++){const s=i%2?1:-1,y=-1.5+rnd(i)*5.5,z=4.5-rnd(i+20)*13,k=(.5+.9*rnd(i+40))*(1-.35*g);put('sph',TRS([s*1.75+fx(y,z+(s>0?1.1:0)),y,z],[.7*k,k,k*1.1]),LIME,7,{amp:.16,fr:2,seed:i})}

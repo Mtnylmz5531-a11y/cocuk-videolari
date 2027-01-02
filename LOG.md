@@ -10,3 +10,4 @@
 - New Shorts can use lib/short_play.js (headline, captions, frame loop; give it BEATS) and lib/short_audio.py (ep01 voice processing, instruments, effects, mix). Write new scenes and new music each time.
 - scenes.js already defines global names (LEAD, FX, C, Q, CUT, P, B...): reusing one stops the page with "already declared".
 - Town scenes render at about 1 s a frame with two workers; lab scenes at about 0.4 s.
+- 2 Jan: both Shorts were rendered again with PBR, normal maps, IK people, volumetric fog and bloom (see RUNBOOK) before they went out.

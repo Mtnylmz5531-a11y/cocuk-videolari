@@ -3,3 +3,4 @@ sc/
 st/
 *.wav
 *.mp4
+__pycache__/
